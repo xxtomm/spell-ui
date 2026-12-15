@@ -57,6 +57,7 @@ export default function Rays({
   const meshRef = useRef<THREE.Mesh | null>(null);
   const frameIdRef = useRef<number | undefined>(undefined);
   const animationRef = useRef<AnimationConfig>(animation);
+  const positionRef = useRef(position);
 
   const [isMounted, setIsMounted] = useState(false);
 
@@ -68,6 +69,10 @@ export default function Rays({
   useEffect(() => {
     animationRef.current = animation;
   }, [animation]);
+
+  useEffect(() => {
+    positionRef.current = position;
+  }, [position]);
 
   const [randomColor1RGB, randomColor2RGB] = useMemo(() => {
     if (raysColor.mode === "random") {
@@ -174,6 +179,32 @@ export default function Rays({
 
     meshRef.current = mesh;
 
+    const resize = () => {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      const canvas = renderer.domElement;
+      if (!width || !height) return;
+      if (canvas.width === width && canvas.height === height) return;
+
+      renderer.setSize(width, height);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      material.uniforms.u_resolution.value = [width, height];
+      material.uniforms.u_rayPos1.value = [
+        (positionRef.current / 100) * width,
+        RAY_Y_POSITION_1 * height,
+      ];
+      material.uniforms.u_rayPos2.value = [
+        (positionRef.current / 100 + 0.02) * width,
+        RAY_Y_POSITION_2 * height,
+      ];
+      // Resizing clears the canvas, so repaint before the browser does.
+      renderer.render(scene, camera);
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+
     let lastTime = 0;
     const animate = (time: number) => {
       const anim = animationRef.current;
@@ -201,6 +232,7 @@ export default function Rays({
       if (frameIdRef.current !== undefined) {
         cancelAnimationFrame(frameIdRef.current);
       }
+      resizeObserver.disconnect();
       renderer.dispose();
       geometry.dispose();
       material.dispose();
