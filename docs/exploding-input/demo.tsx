@@ -4,11 +4,11 @@ import { ExplodingInput } from "@/registry/spell-ui/exploding-input";
 
 export function Demo() {
   return (
-    <label className="block">
+    <label className="block w-full max-w-72">
       <input
         type="text"
         placeholder="try@spell.here"
-        className="w-72 p-0 h-10 text-base border-b bg-background font-medium placeholder:font-medium outline-none"
+        className="w-full p-0 h-10 text-base border-b bg-background font-medium placeholder:font-medium outline-none"
       />
       <ExplodingInput
         className="z-50"

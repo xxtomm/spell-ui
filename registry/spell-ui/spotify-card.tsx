@@ -253,7 +253,7 @@ export function SpotifyCard({ url, className }: SpotifyCardProps) {
           </div>
         )}
       </button>
-      <div className="z-10 flex w-full flex-col justify-between">
+      <div className="z-10 flex w-full min-w-0 flex-col justify-between">
         <div className="flex self-end">
           <a
             href={data.link}
@@ -265,10 +265,10 @@ export function SpotifyCard({ url, className }: SpotifyCardProps) {
           </a>
         </div>
         <div className="pl-6 text-end">
-          <h2 className="whitespace-nowrap text-sm font-semibold tracking-[-.006em] text-[#D6D1D4]">
+          <h2 className="truncate text-sm font-semibold tracking-[-.006em] text-[#D6D1D4]">
             {data.title}
           </h2>
-          <h2 className="whitespace-nowrap text-sm font-medium tracking-[-.006em] text-[#BAAEBA]">
+          <h2 className="truncate text-sm font-medium tracking-[-.006em] text-[#BAAEBA]">
             {data.artist}
           </h2>
         </div>

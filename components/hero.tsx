@@ -54,7 +54,7 @@ export function Hero() {
           <Link href="/docs/light-rays" className="absolute bottom-4 left-4 z-20 text-sm leading-4 text-muted-foreground hover:text-foreground transition-colors">Light Rays</Link>
         </div>
 
-        <div className="col-span-1 row-span-1 md:row-span-2 lg:col-start-4 lg:row-start-2 rounded-2xl border shadow-inner min-h-[300px] md:min-h-[400px] flex flex-col p-4">
+        <div className="col-span-1 row-span-1 md:row-span-2 lg:col-start-4 lg:row-start-2 rounded-2xl border shadow-inner min-h-[340px] md:min-h-[400px] flex flex-col p-4">
           <div className="flex-1 flex items-center justify-center">
             <PerspectiveBook>
               <div className="flex flex-col gap-4">
